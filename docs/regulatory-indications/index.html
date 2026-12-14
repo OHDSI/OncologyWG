@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.wip{margin:6px 0 14px;padding:8px 12px;border-left:4px solid var(--C);background:var(--panel);color:var(--ink);font-size:14px;max-width:70em}
+
 /* VOICE work: a readiness map for the OHDSI Oncology WG
    IDEA the use-case data-element matrix, applied to every FDA indication, with OnRamp status in each cell
    PICTURE readiness by group: one stacked bar per group (available / partial / missing), plus the unlock sequence
@@ -156,6 +158,7 @@ dl.gl.abbr{grid-template-columns:minmax(6em,9em) minmax(0,1fr)}
 <header class="band"><div class="wrap">
   <div class="tab-mark"></div>
   <h1>FDA and EMA oncology indications vs OnRamp</h1>
+  <p class="wip"><b>Work in progress.</b> The coding, the OnRamp statuses and the data are still being refined, and this page is updated periodically. Last updated December 14, 2026. Comments and corrections are welcome through the OHDSI Oncology Working Group.</p>
   <p class="lead" id="finding"></p>
   <div class="seg" role="group" aria-label="Agency"><button data-a="" aria-pressed="true">FDA and EMA</button><button data-a="FDA" aria-pressed="false">FDA</button><button data-a="EMA" aria-pressed="false">EMA</button></div>
   <div class="kpis" id="kpis"></div>
@@ -175,7 +178,6 @@ dl.gl.abbr{grid-template-columns:minmax(6em,9em) minmax(0,1fr)}
 
 <main>
 <section class="band" id="v-overview"><div class="wrap">
-  <div class="changes"><b>Changes in this version.</b> (1) Conversions of an accelerated approval to regular approval are no longer counted as indications: they add no new indication, so 37 FDA rows moved to the Approval pathway tab, leaving 656 FDA indications. (2) Derived clinical states (castration resistance or sensitivity, platinum sensitivity or resistance, BCG-unresponsive, endocrine resistance, drug-class and steroid refractoriness) are now <i>Derivable in analysis</i>; radioactive iodine-refractory is <i>Partial</i>. Readiness before and after (2): FDA 60 ready now, 439 ready with work and 157 not yet possible, becomes 60, 468 and 128; EMA 87, 505 and 37 becomes 87, 525 and 17. (3) Negative biomarker results are <i>Available</i> (value_as_concept_id = Negative).</div>
   <h2>How ready is each group of data elements?</h2>
   <p class="sub">Each row is one group of data elements. The bar spans all indications of the agency selected above; its coloured part is the share of indications that need at least one element from the group, coloured by the least ready element each indication needs from it. On the right: how many of the indications that need the group need an element that is not available in OnRamp, out of all indications that need the group. Not-relevant elements are left out.</p>
   <div id="groups"></div>
